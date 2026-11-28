@@ -1,0 +1,94 @@
+{% extends 'alunos/base.html' %}
+{% load static %}
+
+{% block title %}
+Inicio | Portal de Cursos
+{% endblock %}
+
+{% block content %}
+<section class="banner container-fluid py-5">
+
+  <div class=" container text-center p-5">
+    <h1 style="color: white;">Aprenda uma nova habilidade</h1>
+    <p class="lead mb-0" style="color: white;">Conheça os cursos disponiveis no Portal</p>
+
+    <a class="btn btn-primary mt-5" href="{% url 'alunos:cursos' %}">Cursos disponiveis</a>
+  </div>
+</section>
+
+<section class="container-fluid py-5 bg-1">
+
+
+  <div class="container">
+
+
+    <h2>Cursos populares</h2>
+
+
+
+    <div class="row row-cols-1 md:row-cols-3 g-4 py-3">
+      {% for curso in cursos %}
+      <div class="col">
+        <div class="card">
+          <img src="..." class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h4 class="card-title">{{ curso.titulo }}</h4>
+            <p class="card-text">{{curso.carga_horaria}}</p>
+          </div>
+        </div>
+      </div>
+      
+      {% empty %}
+
+
+      <p>Sem cursos disponíveis</p>
+      
+      
+      {% endfor %}
+
+    </div>
+
+
+
+  </div>
+
+
+
+</section>
+
+
+
+
+<section class="container-fluid py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col text-center d-flex flex-column align-items-center justify-content-center">
+        <!-- TEXTO SOBRE -->
+
+
+        <h2>Sobre</h2> 
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae aut libero, eligendi nulla accusantium consequuntur commodi ab dolore rem est excepturi reprehenderit totam quas ullam laborum sit quam voluptates nisi.
+
+      </p>
+
+
+      <a href=" {% url 'alunos:sobre' %}" class="btn btn-primary mt-5">Saber mais</a>
+
+
+      </div>
+
+
+      <div class="col">
+        <img src="{% static 'alunos/img/logo.jpg' %}" width="300" class="img-fluid mx-auto d-block rounded-circle" alt="">
+
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

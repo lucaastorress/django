@@ -1,0 +1,35 @@
+{%extends 'alunos/base.html' %}
+
+{% block content %}
+<section class="container-fluid py-5">
+    
+    
+    <div class="container">
+        
+        
+        <div class="row g-4">
+            
+            
+            <aside class="col-4">
+                <h2>Painel de gestão</h2>                
+                <a href="{% url 'alunos:painel_cursos' %}">Cursos</a>
+            </aside>
+
+            <main class="col-8">
+
+                {% block painel_content %}
+
+
+
+                {% endblock %}
+
+            </main>
+
+        </div>
+
+    
+    </div>
+
+
+</section>
+{%endblock%}

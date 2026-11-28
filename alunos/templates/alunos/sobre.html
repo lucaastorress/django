@@ -1,0 +1,80 @@
+{%extends 'alunos/base.html' %}
+
+
+{% block title %}
+Sobre | Portal de Cursos
+{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="text-center p-5">
+    <h1 style="color: black;">Sobre</h1>
+    <p class="lead mb-0" style="color: black;">Indicada ao prêmio de melhor escola digital</p>
+
+    <a class="btn btn-primary mt-5" href="{% url 'alunos:cursos' %}">Matricule-se</a>
+  </div>
+</section>
+
+<section class="container-fluid py-5 bg-1">
+
+
+  <div class="container">
+
+
+    <h2>Saiba mais</h2>
+
+
+
+    <div class="row row-cols-1 md:row-cols-3 g-4 py-3">
+      <div class="col">
+        <div class="card">
+          <img src="..." class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h4 class="card-title">Professores</h4>
+            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
+              content. This content is a little bit longer.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <img src="..." class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h4 class="card-title">Estrututa</h4>
+            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
+              content. This content is a little bit longer.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <img src="..." class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h4 class="card-title">Endereço</h4>
+            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
+              content.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <img src="..." class="card-img-top" alt="..." />
+          <div class="card-body">
+            <h4 class="card-title">Avaliação de nossos alunos</h4>
+            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
+              content. This content is a little bit longer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+
+
+
+</section>
+
+{% endblock %}
+

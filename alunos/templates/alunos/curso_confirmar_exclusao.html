@@ -1,0 +1,25 @@
+{% extends 'alunos/painel/base_painel.html' %}
+
+{% block painel_content %}
+
+<div class="container py-4">
+    <h1>Excluir Curso</h1>
+    <p>Tem certeza que deseja excluir o Curso
+        <strong>{{curso.titulo}}</strong>?
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="d-flex gap-2">
+
+            <button type="submit" class="btn-solid theme-danger">Deletar</button>
+            <a href=" {% url 'alunos:painel_cursos' %} " class="btn-outline theme-secondary">Cancelar</a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

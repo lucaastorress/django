@@ -1,0 +1,32 @@
+{%extends 'alunos/base.html' %}
+
+
+{% block title %}
+Cursos | Portal de Cursos
+{% endblock %}
+
+{% block content %}
+<section class='container py'>
+<div class="container">
+
+    <h1>Pagina de Cursos</h1>
+    <p>Em breve, as opções de cursos estara nesta pagina.</p>
+
+    {% for curso in cursos %}
+    <article class="card">
+
+        <div class="card-boby">
+            <h2>{{curso.titulo}}</h2>
+            <p> {{curso.carga_horaria}} horas</p>
+        </div>
+
+    </article>
+    {% empty %}
+    <p>Nenhum curso disponível</p>
+    {% endfor %}
+
+</div>
+
+</section>
+
+{% endblock %}
