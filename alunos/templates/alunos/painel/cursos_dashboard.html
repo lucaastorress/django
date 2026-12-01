@@ -8,10 +8,13 @@
         <h1>Cursos
             <p>{{total_cursos}} cursos cadastrados</p>
         </h1>
-        
+
 
     </div>
+    {% if perms.alunos.add_curso %}
     <a href="{% url 'alunos:cursos_criar' %}" class="btn btn-primary">Novo Curso</a>
+    {% endif %}
+
 
 </div>
 
@@ -20,12 +23,24 @@
     <div class="card-body">
         <h2>{{curso.titulo}}</h2>
         <p>{{curso.carga_horaria}} horas</p>
-                        <!--curso.pk chave primaria-->
-        <a href="{% url 'alunos:cursos_editar' curso.pk %}">Editar</a>
+
         
+        
+        {% if perms.alunos.change_curso %}
+        <!--curso.pk chave primaria-->
+        <a href="{% url 'alunos:cursos_editar' curso.pk %}">Editar</a>
+        {% endif %}
+
+
+
+        {% if perms.alunos.delete_curso %}
         <a href="{% url 'alunos:cursos_deletar' curso.pk %}">Deletar</a>
+        {% endif %}
+    
+    
     
     </div>
+
 
 
 
