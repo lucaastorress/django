@@ -1,0 +1,51 @@
+{% extends "alunos/base.html" %} 
+
+
+{% block title %}Entrar | Portal de Cursos {% endblock %} 
+
+{% block content %}
+<section class="login-section">
+  <div class="container d-flex justify-content-center">
+    <div class="card login-card">
+      <div class="card-body p-4 md:p-5">
+        <h1 class="h2 mb-2">Entrar no portal</h1>
+
+        <form method="post" novalidate> 
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="{{form.username.id_for_label}}">{{form.username.label}}</label>
+                {{form.username}}
+                {% for error in form.username.errors %}
+
+                <div class="fg-danger mt-1">
+                    {{error}}
+                </div>
+                {% endfor %}
+            </div>
+
+
+
+            <div class="mb-3">
+                <label for="{{form.password.id_for_label}}">{{form.password.label}}</label>
+                {{form.password}}
+                {% for error in form.password.errors %}
+
+                <div class="fg-danger mt-1">
+                    {{error}}
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn-solid them-primary w-100">Login</button>
+
+        </form>
+
+
+
+
+        
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
