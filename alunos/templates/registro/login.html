@@ -35,7 +35,11 @@
                 </div>
                 {% endfor %}
             </div>
-
+            
+            {% if next %}
+            <input type="hidden" name = "next" value="{{next}}">
+            {% endif %}
+            
             <button type="submit" class="btn-solid them-primary w-100">Login</button>
 
         </form>

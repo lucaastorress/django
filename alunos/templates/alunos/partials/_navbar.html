@@ -73,13 +73,37 @@
 
 
 
+
+                    {% if request.user.is_authenticated %}
+
+                    {% if perms.alunos.view_curso %}
+                    
+                    <li class="nav-item">
+                        <a href="{% url 'alunos:painel_cursos' %}" class="nav-link">Painel</a>
+                    </li>
+
+                    {% endif %}
+
+
+                    <li class="nav-item">
+
+                        <form method="post"action="{% url 'logout' %}" class="m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-outline theme-primary">Sair</button>
+                        </form>
+
+                    </li>
+
+                    
+                    {% else %}
+
                     <li class="nav-item"> 
 
-                        <a class="btn-outline theme-primary" href="{% url 'alunos:inicio' %}">Entrar</a> 
+                        <a class="btn-outline theme-primary" href="{% url 'login' %}">Entrar</a> 
                                         
                     </li> 
 
-
+                    {% endif %}
 
 
 
